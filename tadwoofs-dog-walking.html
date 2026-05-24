@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tadwoofs Dog Walking | Professional Dog Walker in Tadworth, Surrey</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --mustard: #D4A020;
+    --mustard-light: #E8B830;
+    --navy: #1A2840;
+    --navy-light: #243650;
+    --sky: #E8F2FF;
+    --cream: #FAF8F2;
+    --warm: #F5F0E0;
+    --white: #FFFFFF;
+    --grey: #8A8878;
+    --text: #1A2030;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 3rem;
+    background: var(--navy);
+    border-bottom: 3px solid var(--mustard);
+  }
+
+  .nav-logo {
+    font-family: 'Fraunces', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: 0.02em;
+  }
+
+  .nav-logo span { color: var(--mustard); font-style: italic; font-weight: 400; }
+
+  nav ul { list-style: none; display: flex; gap: 2rem; align-items: center; }
+
+  nav a {
+    text-decoration: none;
+    color: rgba(255,255,255,0.55);
+    font-size: 0.83rem;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    transition: color 0.2s;
+  }
+
+  nav a:hover { color: var(--white); }
+
+  .nav-book {
+    background: var(--mustard) !important;
+    color: var(--navy) !important;
+    padding: 0.55rem 1.4rem;
+    border-radius: 50px;
+    font-weight: 600 !important;
+    transition: background 0.2s !important;
+  }
+
+  .nav-book:hover { background: var(--mustard-light) !important; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 70px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    background: var(--navy);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 4rem 3rem 4rem 5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-circle-1 {
+    position: absolute;
+    top: -100px; right: -100px;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    background: rgba(212,160,32,0.06);
+    pointer-events: none;
+  }
+
+  .hero-circle-2 {
+    position: absolute;
+    bottom: -80px; left: -80px;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: rgba(212,160,32,0.04);
+    pointer-events: none;
+  }
+
+  .hero-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(212,160,32,0.15);
+    border: 1px solid rgba(212,160,32,0.25);
+    color: var(--mustard);
+    font-size: 0.75rem;
+    font-weight: 500;
+    padding: 0.4rem 1rem;
+    border-radius: 50px;
+    margin-bottom: 1.8rem;
+    width: fit-content;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-title {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(2.8rem, 5vw, 4.5rem);
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.05;
+    margin-bottom: 1.5rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--mustard);
+    font-weight: 400;
+  }
+
+  .hero-sub {
+    font-size: 1rem;
+    color: rgba(255,255,255,0.5);
+    font-weight: 300;
+    line-height: 1.8;
+    max-width: 420px;
+    margin-bottom: 2.5rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-buttons {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 3rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  .btn-mustard {
+    background: var(--mustard);
+    color: var(--navy);
+    padding: 0.9rem 2rem;
+    text-decoration: none;
+    font-size: 0.88rem;
+    font-weight: 700;
+    border-radius: 50px;
+    transition: background 0.2s, transform 0.15s;
+    box-shadow: 0 4px 20px rgba(212,160,32,0.3);
+  }
+
+  .btn-mustard:hover { background: var(--mustard-light); transform: translateY(-2px); }
+
+  .btn-ghost {
+    border: 1.5px solid rgba(255,255,255,0.2);
+    color: var(--white);
+    padding: 0.9rem 2rem;
+    text-decoration: none;
+    font-size: 0.88rem;
+    font-weight: 400;
+    border-radius: 50px;
+    transition: all 0.2s;
+  }
+
+  .btn-ghost:hover { border-color: var(--mustard); background: rgba(212,160,32,0.08); }
+
+  .hero-stats {
+    display: flex;
+    gap: 2.5rem;
+    border-top: 1px solid rgba(255,255,255,0.07);
+    padding-top: 2rem;
+    flex-wrap: wrap;
+    position: relative;
+    z-index: 2;
+  }
+
+  .stat-num {
+    font-family: 'Fraunces', serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--mustard);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 0.72rem;
+    color: rgba(255,255,255,0.3);
+    font-weight: 300;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-top: 0.2rem;
+  }
+
+  .hero-right {
+    background: var(--warm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 3rem;
+    position: relative;
+  }
+
+  .hero-right-inner {
+    width: 100%;
+    max-width: 380px;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .hero-card-main {
+    background: var(--navy);
+    border-radius: 24px;
+    padding: 2.5rem;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(26,40,64,0.2);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-card-main::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--mustard), var(--mustard-light));
+  }
+
+  .hero-dog-big {
+    font-size: 5rem;
+    display: block;
+    margin-bottom: 0.5rem;
+    animation: wag 2s ease-in-out infinite;
+  }
+
+  @keyframes wag {
+    0%, 100% { transform: rotate(-5deg); }
+    50% { transform: rotate(5deg); }
+  }
+
+  .hero-card-title {
+    font-family: 'Fraunces', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 0.3rem;
+  }
+
+  .hero-card-sub { font-size: 0.82rem; color: rgba(255,255,255,0.4); font-weight: 300; }
+
+  .hero-card-rating {
+    margin-top: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+  }
+
+  .card-stars { color: var(--mustard); font-size: 0.9rem; }
+  .card-score { font-family: 'Fraunces', serif; font-size: 1.2rem; font-weight: 700; color: white; }
+  .card-count { font-size: 0.75rem; color: rgba(255,255,255,0.35); }
+
+  .hero-cards-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .hero-mini-card {
+    background: white;
+    border-radius: 16px;
+    padding: 1.2rem;
+    text-align: center;
+    box-shadow: 0 4px 20px rgba(26,40,64,0.08);
+  }
+
+  .mini-icon { font-size: 1.5rem; display: block; margin-bottom: 0.4rem; }
+  .mini-title { font-size: 0.78rem; font-weight: 500; color: var(--navy); }
+  .mini-sub { font-size: 0.7rem; color: var(--grey); font-weight: 300; margin-top: 0.1rem; }
+
+  /* STRIP */
+  .strip {
+    background: var(--mustard);
+    padding: 1.1rem 2rem;
+    display: flex;
+    justify-content: center;
+    gap: 2.5rem;
+    flex-wrap: wrap;
+  }
+
+  .strip-item { color: var(--navy); font-size: 0.82rem; font-weight: 600; display: flex; align-items: center; gap: 0.5rem; }
+
+  /* SERVICES */
+  .services {
+    padding: 7rem 5rem;
+    background: var(--cream);
+  }
+
+  .section-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(212,160,32,0.1);
+    color: #9A7010;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.35rem 0.9rem;
+    border-radius: 50px;
+    margin-bottom: 1rem;
+  }
+
+  .section-title {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1.15;
+    margin-bottom: 1rem;
+  }
+
+  .section-sub {
+    font-size: 0.92rem;
+    color: var(--grey);
+    font-weight: 300;
+    line-height: 1.85;
+    max-width: 500px;
+    margin-bottom: 3.5rem;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.2rem;
+  }
+
+  .service-card {
+    background: white;
+    border-radius: 20px;
+    padding: 2.2rem 1.8rem;
+    border: 1px solid rgba(26,40,64,0.06);
+    transition: transform 0.25s, box-shadow 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .service-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--mustard), var(--mustard-light));
+    transform: scaleX(0);
+    transition: transform 0.3s;
+    transform-origin: left;
+  }
+
+  .service-card:hover { transform: translateY(-5px); box-shadow: 0 16px 40px rgba(212,160,32,0.12); }
+  .service-card:hover::after { transform: scaleX(1); }
+
+  .service-icon { font-size: 2.2rem; margin-bottom: 1rem; display: block; }
+
+  .service-name {
+    font-family: 'Fraunces', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 0.5rem;
+  }
+
+  .service-desc { font-size: 0.86rem; color: var(--grey); line-height: 1.75; font-weight: 300; }
+  .service-price { margin-top: 1rem; font-size: 0.8rem; font-weight: 500; color: #9A7010; }
+
+  /* ABOUT */
+  .about {
+    background: var(--sky);
+    padding: 7rem 5rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+  }
+
+  .about-visual {
+    background: var(--navy);
+    border-radius: 24px;
+    padding: 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .about-visual::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--mustard), var(--mustard-light));
+    border-radius: 24px 24px 0 0;
+  }
+
+  .about-num {
+    font-family: 'Fraunces', serif;
+    font-size: 5rem;
+    font-weight: 700;
+    color: white;
+    line-height: 1;
+  }
+
+  .about-stars { font-size: 1.3rem; color: var(--mustard); display: block; margin: 0.3rem 0; }
+  .about-count { font-size: 0.75rem; color: rgba(255,255,255,0.3); letter-spacing: 0.1em; text-transform: uppercase; }
+
+  .about-divider { height: 1px; background: rgba(255,255,255,0.07); margin: 1.8rem 0; }
+
+  .about-list { display: flex; flex-direction: column; gap: 0.9rem; }
+
+  .about-list-item { display: flex; align-items: center; gap: 0.8rem; font-size: 0.87rem; color: rgba(255,255,255,0.5); font-weight: 300; }
+
+  .list-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--mustard); flex-shrink: 0; }
+
+  .about-text p { font-size: 0.92rem; color: rgba(26,32,48,0.6); line-height: 1.9; font-weight: 300; margin-bottom: 1.2rem; }
+  .about-text p strong { color: var(--navy); font-weight: 500; }
+
+  /* REVIEWS */
+  .reviews { padding: 7rem 5rem; background: var(--cream); }
+
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.2rem;
+    margin-top: 3rem;
+  }
+
+  .review-card {
+    background: white;
+    border-radius: 20px;
+    padding: 2rem;
+    border: 1px solid rgba(26,40,64,0.06);
+  }
+
+  .review-stars { color: var(--mustard); font-size: 0.9rem; letter-spacing: 0.05em; margin-bottom: 0.8rem; }
+
+  .review-text {
+    font-size: 0.9rem;
+    color: rgba(26,32,48,0.65);
+    line-height: 1.8;
+    font-weight: 300;
+    font-style: italic;
+    font-family: 'Fraunces', serif;
+    margin-bottom: 1.2rem;
+  }
+
+  .review-author { font-size: 0.78rem; font-weight: 500; color: var(--navy); }
+  .review-pet { font-size: 0.74rem; color: var(--grey); font-weight: 300; margin-top: 0.1rem; }
+
+  /* AREA */
+  .area {
+    background: var(--navy);
+    padding: 6rem 5rem;
+    text-align: center;
+  }
+
+  .area .section-title { color: white; }
+  .area .section-sub { color: rgba(255,255,255,0.4); margin: 0.8rem auto 2rem; text-align: center; }
+
+  .area-tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; }
+
+  .area-tag {
+    background: rgba(212,160,32,0.1);
+    border: 1px solid rgba(212,160,32,0.2);
+    padding: 0.5rem 1.1rem;
+    font-size: 0.83rem;
+    color: var(--mustard);
+    border-radius: 50px;
+    font-weight: 300;
+  }
+
+  /* CONTACT */
+  .contact {
+    padding: 7rem 5rem;
+    background: var(--warm);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: start;
+  }
+
+  .contact-items { display: flex; flex-direction: column; gap: 1.8rem; margin-top: 1rem; }
+  .contact-item { display: flex; gap: 1rem; align-items: flex-start; }
+
+  .contact-icon {
+    width: 2.5rem; height: 2.5rem;
+    background: rgba(212,160,32,0.1);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem; flex-shrink: 0;
+  }
+
+  .c-label { font-size: 0.68rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: #9A7010; margin-bottom: 0.2rem; }
+  .c-value { font-size: 0.95rem; color: var(--text); font-weight: 300; line-height: 1.5; }
+  .c-value a { color: var(--text); text-decoration: none; }
+
+  .contact-form-box {
+    background: white;
+    border-radius: 24px;
+    padding: 2.5rem;
+    border: 1px solid rgba(26,40,64,0.08);
+    box-shadow: 0 8px 40px rgba(26,40,64,0.08);
+  }
+
+  .form-title { font-family: 'Fraunces', serif; font-size: 1.5rem; font-weight: 700; color: var(--navy); margin-bottom: 0.3rem; }
+  .form-subtitle { font-size: 0.83rem; color: var(--grey); font-weight: 300; margin-bottom: 1.5rem; }
+
+  .form-group { margin-bottom: 1rem; }
+
+  .form-group label {
+    display: block;
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(26,32,48,0.4);
+    margin-bottom: 0.35rem;
+  }
+
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    width: 100%;
+    background: var(--cream);
+    border: 1.5px solid rgba(26,40,64,0.1);
+    padding: 0.75rem 1rem;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    border-radius: 10px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .form-group select option { background: white; }
+  .form-group input::placeholder,
+  .form-group textarea::placeholder { color: rgba(26,32,48,0.25); }
+  .form-group input:focus,
+  .form-group textarea:focus,
+  .form-group select:focus { border-color: var(--mustard); }
+  .form-group textarea { height: 85px; resize: vertical; }
+
+  .btn-submit {
+    width: 100%;
+    background: var(--mustard);
+    color: var(--navy);
+    border: none;
+    padding: 0.95rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 700;
+    border-radius: 50px;
+    cursor: pointer;
+    margin-top: 0.5rem;
+    transition: background 0.2s, transform 0.15s;
+    box-shadow: 0 4px 20px rgba(212,160,32,0.25);
+  }
+
+  .btn-submit:hover { background: var(--mustard-light); transform: translateY(-1px); }
+
+  /* FOOTER */
+  footer {
+    background: var(--navy);
+    border-top: 1px solid rgba(212,160,32,0.15);
+    padding: 2rem 5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .footer-logo { font-family: 'Fraunces', serif; color: white; font-size: 1rem; font-weight: 700; }
+  .footer-logo span { color: var(--mustard); font-style: italic; font-weight: 400; }
+  .footer-copy { font-size: 0.75rem; color: rgba(255,255,255,0.2); }
+
+  .fade-up { opacity: 0; transform: translateY(24px); animation: fadeUp 0.65s ease forwards; }
+  @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+  .d1 { animation-delay: 0.1s; }
+  .d2 { animation-delay: 0.25s; }
+  .d3 { animation-delay: 0.4s; }
+  .d4 { animation-delay: 0.55s; }
+
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    nav ul { display: none; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-left { padding: 3rem 1.5rem; }
+    .hero-right { padding: 2rem 1.5rem; }
+    .services { padding: 5rem 1.5rem; }
+    .services-grid { grid-template-columns: 1fr; }
+    .about { grid-template-columns: 1fr; padding: 5rem 1.5rem; gap: 3rem; }
+    .reviews { padding: 5rem 1.5rem; }
+    .reviews-grid { grid-template-columns: 1fr; }
+    .area { padding: 5rem 1.5rem; }
+    .contact { grid-template-columns: 1fr; padding: 5rem 1.5rem; gap: 3rem; }
+    footer { padding: 2rem 1.5rem; flex-direction: column; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Tadwoofs <span>Dog Walking</span></div>
+  <ul>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact" class="nav-book">Book a Walk</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-circle-1"></div>
+    <div class="hero-circle-2"></div>
+    <div class="hero-pill fade-up">🐾 4.8 Stars · 26 Reviews · Tadworth, Surrey</div>
+    <h1 class="hero-title fade-up d1">
+      Happy dogs.<br><em>Happy owners.</em>
+    </h1>
+    <p class="hero-sub fade-up d2">
+      Professional, reliable dog walking in Tadworth and across Surrey. Every dog walked with care, patience, and genuine love for what we do.
+    </p>
+    <div class="hero-buttons fade-up d3">
+      <a href="#contact" class="btn-mustard">Book a Walk</a>
+      <a href="tel:07378422108" class="btn-ghost">07378 422108</a>
+    </div>
+    <div class="hero-stats fade-up d4">
+      <div>
+        <div class="stat-num">4.8★</div>
+        <div class="stat-label">Google Rating</div>
+      </div>
+      <div>
+        <div class="stat-num">26</div>
+        <div class="stat-label">Happy Reviews</div>
+      </div>
+      <div>
+        <div class="stat-num">24/7</div>
+        <div class="stat-label">Available</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-right-inner">
+      <div class="hero-card-main">
+        <span class="hero-dog-big">🐕</span>
+        <div class="hero-card-title">Tadwoofs Dog Walking</div>
+        <div class="hero-card-sub">Tadworth, Surrey · Est. Local</div>
+        <div class="hero-card-rating">
+          <span class="card-stars">★★★★★</span>
+          <span class="card-score">4.8</span>
+          <span class="card-count">(26 reviews)</span>
+        </div>
+      </div>
+      <div class="hero-cards-row">
+        <div class="hero-mini-card">
+          <span class="mini-icon">🗺️</span>
+          <div class="mini-title">GPS Tracked</div>
+          <div class="mini-sub">Every walk</div>
+        </div>
+        <div class="hero-mini-card">
+          <span class="mini-icon">🏳️‍🌈</span>
+          <div class="mini-title">LGBTQ+</div>
+          <div class="mini-sub">Friendly</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STRIP -->
+<div class="strip">
+  <span class="strip-item">✓ Available 24/7</span>
+  <span class="strip-item">✓ Fully insured</span>
+  <span class="strip-item">✓ GPS tracked walks</span>
+  <span class="strip-item">✓ LGBTQ+ friendly</span>
+  <span class="strip-item">✓ Tadworth & Surrey</span>
+</div>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="section-tag">🐾 Services</div>
+  <h2 class="section-title">Everything your dog<br>needs to thrive</h2>
+  <p class="section-sub">From group adventures to solo strolls, we offer a range of services built around your dog's needs — and your schedule.</p>
+
+  <div class="services-grid">
+    <div class="service-card">
+      <span class="service-icon">🦮</span>
+      <h3 class="service-name">Group Dog Walks</h3>
+      <p class="service-desc">Sociable group walks through the beautiful Surrey countryside around Tadworth and beyond. Great exercise and brilliant for dog-to-dog socialisation.</p>
+      <p class="service-price">Ask for pricing →</p>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">🐾</span>
+      <h3 class="service-name">Solo Walks</h3>
+      <p class="service-desc">One-to-one walks for dogs who prefer their own company, or those needing extra attention. Your dog gets our full focus every step of the way.</p>
+      <p class="service-price">Ask for pricing →</p>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">🏠</span>
+      <h3 class="service-name">Drop-In Visits</h3>
+      <p class="service-desc">Home visits to check in, feed, water, and spend quality time with your dog while you're out. Available any time of day.</p>
+      <p class="service-price">Ask for pricing →</p>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">🌙</span>
+      <h3 class="service-name">Evening Walks</h3>
+      <p class="service-desc">Available 24/7 including evenings — perfect for busy owners who need flexibility outside of standard hours.</p>
+      <p class="service-price">Ask for pricing →</p>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">🐶</span>
+      <h3 class="service-name">Puppy Walks</h3>
+      <p class="service-desc">Gentle, confidence-building walks for puppies. We go at their pace, help them explore safely, and make every outing a positive experience.</p>
+      <p class="service-price">Ask for pricing →</p>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">📅</span>
+      <h3 class="service-name">Regular Bookings</h3>
+      <p class="service-desc">Set up a regular walking schedule and never worry about your dog's exercise again. Consistent, reliable, and always on time.</p>
+      <p class="service-price">Ask for pricing →</p>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-visual">
+    <div class="about-num">4.8</div>
+    <span class="about-stars">★★★★★</span>
+    <div class="about-count">26 Google Reviews</div>
+    <div class="about-divider"></div>
+    <div class="about-list">
+      <div class="about-list-item"><span class="list-dot"></span>Fully insured for your peace of mind</div>
+      <div class="about-list-item"><span class="list-dot"></span>GPS tracked — always know where your dog is</div>
+      <div class="about-list-item"><span class="list-dot"></span>Available 24/7 including evenings</div>
+      <div class="about-list-item"><span class="list-dot"></span>LGBTQ+ friendly — all owners welcome</div>
+      <div class="about-list-item"><span class="list-dot"></span>Based in Tadworth, serving Surrey</div>
+    </div>
+  </div>
+  <div class="about-text">
+    <div class="section-tag">🐕 About Us</div>
+    <h2 class="section-title">Walkers who genuinely love dogs</h2>
+    <p>At Tadwoofs we believe every dog deserves the best — and every owner deserves complete peace of mind. We've built our reputation in Tadworth and across Surrey on <strong>reliability, care, and genuine love for every dog in our care.</strong></p>
+    <p>With <strong>4.8 stars across 26 reviews</strong>, our customers keep coming back because we treat their dogs exactly as we'd treat our own. Every walk is GPS tracked, every dog is fully supervised, and every owner gets updates so you always know your dog is safe and happy.</p>
+    <p>We're available <strong>24/7 including evenings</strong> — because we know life doesn't always fit a 9-5 schedule. Get in touch to arrange a free meet and greet.</p>
+    <a href="#contact" class="btn-mustard" style="display: inline-block; margin-top: 1.5rem;">Book a Walk</a>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews" id="reviews">
+  <div class="section-tag">💬 Reviews</div>
+  <h2 class="section-title">26 reasons to choose Tadwoofs</h2>
+  <div class="reviews-grid">
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Absolutely brilliant. Our dog comes back from every walk happy and tired. The GPS updates are a brilliant touch — we always know exactly where she is."</p>
+      <p class="review-author">— Sophie L.</p>
+      <p class="review-pet">Tadworth · Golden Retriever</p>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"So reliable and clearly passionate about dogs. Our nervous rescue has come out of his shell completely since starting regular walks. Couldn't recommend more highly."</p>
+      <p class="review-author">— Mark & Daniel T.</p>
+      <p class="review-pet">Banstead · Rescue Whippet</p>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"The evening walks are a lifesaver for us. Flexible, punctual, and our Spaniel absolutely loves it. One of the best things we've done for her."</p>
+      <p class="review-author">— Claire W.</p>
+      <p class="review-pet">Epsom · Cocker Spaniel</p>
+    </div>
+  </div>
+</section>
+
+<!-- AREA -->
+<section class="area">
+  <div class="section-tag" style="color: var(--mustard); background: rgba(212,160,32,0.1); border: 1px solid rgba(212,160,32,0.2); margin: 0 auto 0.8rem;">📍 Where We Walk</div>
+  <h2 class="section-title">Based in Tadworth,<br>serving Surrey</h2>
+  <p class="section-sub">We cover Tadworth and the surrounding towns and villages across Surrey.</p>
+  <div class="area-tags">
+    <span class="area-tag">Tadworth</span>
+    <span class="area-tag">Banstead</span>
+    <span class="area-tag">Epsom</span>
+    <span class="area-tag">Leatherhead</span>
+    <span class="area-tag">Ashtead</span>
+    <span class="area-tag">Reigate</span>
+    <span class="area-tag">Sutton</span>
+    <span class="area-tag">Cheam</span>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div>
+    <div class="section-tag">📅 Book a Walk</div>
+    <h2 class="section-title">Let's get your dog<br>out on the trails!</h2>
+    <p class="section-sub">Call us or fill in the form — we'll get back to you quickly to arrange a free meet and greet.</p>
+    <div class="contact-items">
+      <div class="contact-item">
+        <div class="contact-icon">📞</div>
+        <div>
+          <p class="c-label">Phone</p>
+          <p class="c-value"><a href="tel:07378422108">07378 422108</a></p>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📍</div>
+        <div>
+          <p class="c-label">Based At</p>
+          <p class="c-value">Granary Cottage, Tadworth<br>Surrey, KT20 5SA</p>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">🕗</div>
+        <div>
+          <p class="c-label">Availability</p>
+          <p class="c-value">24/7 — including evenings<br>and weekends</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="contact-form-box">
+    <h3 class="form-title">Book a Walk</h3>
+    <p class="form-subtitle">Tell us about your dog and we'll be in touch!</p>
+    <div class="form-group">
+      <label>Your Name</label>
+      <input type="text" placeholder="e.g. Sarah Smith">
+    </div>
+    <div class="form-group">
+      <label>Phone Number</label>
+      <input type="tel" placeholder="e.g. 07700 900000">
+    </div>
+    <div class="form-group">
+      <label>Dog's Name & Breed</label>
+      <input type="text" placeholder="e.g. Buddy, Labrador">
+    </div>
+    <div class="form-group">
+      <label>Service Needed</label>
+      <select>
+        <option value="">Select a service...</option>
+        <option>Group Walk</option>
+        <option>Solo Walk</option>
+        <option>Drop-In Visit</option>
+        <option>Evening Walk</option>
+        <option>Puppy Walk</option>
+        <option>Regular Booking</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Anything Else?</label>
+      <textarea placeholder="Any notes about your dog we should know..."></textarea>
+    </div>
+    <button class="btn-submit">Send Booking Request 🐾</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Tadwoofs <span>Dog Walking</span></div>
+  <p class="footer-copy">© 2025 Tadwoofs Dog Walking · Tadworth, Surrey · 07378 422108</p>
+</footer>
+
+</body>
+</html>
